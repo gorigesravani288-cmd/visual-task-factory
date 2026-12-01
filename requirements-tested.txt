@@ -1,0 +1,5 @@
+# Versions this project was developed and tested with (Python 3.12). requirements.txt allows newer versions.
+numpy==2.5.4
+pillow==13.0.0.post1
+scipy==1.18.1
+pyyaml==6.0.3

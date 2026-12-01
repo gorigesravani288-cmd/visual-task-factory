@@ -1,0 +1,33 @@
+{
+  "samples_mutated": 120,
+  "label_mutants": 120,
+  "label_kill_rate_pct": 100.0,
+  "image_mutants": 98,
+  "image_kill_rate_pct": 100.0,
+  "verifier_fidelity_pct": 100.0,
+  "verifier_refusals": 0,
+  "equivalent_mutants_excluded": 911,
+  "per_family": {
+    "bars": {
+      "label_kill_pct": 100.0,
+      "image_kill_pct": 100.0,
+      "image_mutants": 30
+    },
+    "lines": {
+      "label_kill_pct": 100.0,
+      "image_kill_pct": 100.0,
+      "image_mutants": 27
+    },
+    "pies": {
+      "label_kill_pct": 100.0,
+      "image_kill_pct": 100.0,
+      "image_mutants": 18
+    },
+    "shapes": {
+      "label_kill_pct": 100.0,
+      "image_kill_pct": 100.0,
+      "image_mutants": 23
+    }
+  },
+  "survivors": []
+}

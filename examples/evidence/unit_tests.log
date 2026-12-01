@@ -1,0 +1,30 @@
+test_prior_never_uses_the_item_it_predicts (test_models.TestPriorHasNoLeakage.test_prior_never_uses_the_item_it_predicts) ... ok
+test_anthropic_request_shape_and_key_from_env (test_models.TestProviders.test_anthropic_request_shape_and_key_from_env) ... ok
+test_api_failure_is_recorded_not_fatal_and_resume_works (test_models.TestProviders.test_api_failure_is_recorded_not_fatal_and_resume_works) ... ok
+test_findings_generated_from_results (test_models.TestProviders.test_findings_generated_from_results) ... ok
+test_ollama_chat_with_fallback_and_length_cap (test_models.TestProviders.test_ollama_chat_with_fallback_and_length_cap) ... ok
+test_openai_compatible_request_shape (test_models.TestProviders.test_openai_compatible_request_shape) ... ok
+test_unusable_replies_trigger_warning (test_models.TestProviders.test_unusable_replies_trigger_warning) ... ok
+test_gate_catches_wrong_labels_and_edited_images (test_mutation.TestMutation.test_gate_catches_wrong_labels_and_edited_images) ... /usr/lib/python3.12/json/encoder.py:383: ResourceWarning: unclosed <socket.socket [closed] fd=6, family=2, type=1, proto=6>
+  yield _encoder(key)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_normalisation (test_pipeline.TestAnswerMatching.test_normalisation) ... ok
+test_all_templates_covered (test_pipeline.TestDatasetQuality.test_all_templates_covered) ... ok
+test_all_verified_and_audit_clean (test_pipeline.TestDatasetQuality.test_all_verified_and_audit_clean) ... ok
+test_no_duplicates_and_margins (test_pipeline.TestDatasetQuality.test_no_duplicates_and_margins) ... ok
+test_oracle_perfect_random_low (test_pipeline.TestDatasetQuality.test_oracle_perfect_random_low) ... ok
+test_sample_then_reveal_use_same_image (test_pipeline.TestDemoDeterminism.test_sample_then_reveal_use_same_image) ... ok
+test_prefix_stability (test_pipeline.TestDeterminism.test_prefix_stability)
+Sample i must not depend on dataset size. ... ok
+test_same_seed_same_bytes (test_pipeline.TestDeterminism.test_same_seed_same_bytes) ... ok
+test_blank_image_rejected (test_pipeline.TestNegativeControls.test_blank_image_rejected) ... ok
+test_corrupted_image_changes_answer_or_fails (test_pipeline.TestNegativeControls.test_corrupted_image_changes_answer_or_fails) ... ok
+test_every_template_every_level (test_pipeline.TestVerifierAgreement.test_every_template_every_level) ... ok
+test_shape_types_recovered (test_pipeline.TestVerifierAgreement.test_shape_types_recovered) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 81.197s
+
+OK
+sys:1: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 44267)>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Task Factory - live demo</title>
+<style>
+:root{--bg:#0d1220;--card:#161d2f;--line:#27324d;--ink:#e8ecf5;--mute:#93a0bd;--blue:#38b6ff;--orange:#ffa94d;--green:#4ade80;--red:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#16315a55,transparent),var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:22px 28px 6px}
+h1{margin:0;font-size:24px}h1 span{color:var(--blue)}
+.sub{color:var(--mute);margin-top:4px}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;padding:16px 28px 40px;max-width:1300px;margin:auto}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+select,input,button{font:inherit;color:var(--ink);background:#0f1627;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+button{cursor:pointer;background:#1c2a49}button:hover{border-color:var(--blue)}
+button.primary{background:var(--blue);color:#04101f;border:0;font-weight:700}
+button.warn{border-color:#5a2f3a}button.warn:hover{border-color:var(--red)}
+#imgwrap{background:#fff;border-radius:10px;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#imgwrap img{width:100%;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.chip.e{color:var(--green)}.chip.m{color:var(--orange)}.chip.h{color:var(--red)}
+.q{font-size:19px;font-weight:650;margin:6px 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1;min-width:140px}
+.opts{margin:8px 0;color:var(--mute);font-size:13px}
+.res{margin-top:12px;display:none}
+.badge{display:inline-block;padding:3px 10px;border-radius:8px;font-weight:700;font-size:13px}
+.ok{background:#12351f;color:var(--green)}.bad{background:#3a1820;color:var(--red)}.info{background:#16304a;color:var(--blue)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;margin:8px 0}.kv b{color:var(--mute);font-weight:500}
+pre{white-space:pre-wrap;background:#0f1627;border:1px solid var(--line);border-radius:9px;padding:10px;max-height:190px;overflow:auto;font-size:12.5px;margin:8px 0 0}
+.toggle{display:flex;gap:6px;margin-top:10px}.toggle button.on{border-color:var(--blue);color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin-top:8px}td,th{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);font-size:13px}
+.full{grid-column:1/-1}
+.hint{color:var(--mute);font-size:13px}
+.bar{height:8px;background:#0f1627;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Visual Task Factory <span>live demo</span></h1>
+  <div class="sub">Synthetic image &rarr; question &rarr; answer, verified by an independent verifier that reads only the pixels.</div>
+</header>
+<main>
+  <section class="card">
+    <h2>1 &middot; The image</h2>
+    <div class="controls">
+      <select id="family"><option value="any">Any chart type</option><option value="bars">Bar chart</option><option value="lines">Line chart</option><option value="pies">Pie / donut</option><option value="shapes">Spatial scene</option></select>
+      <select id="level"><option value="any">Any difficulty</option><option>easy</option><option>medium</option><option>hard</option></select>
+      <input id="seed" type="number" style="width:110px" title="Same seed = same image">
+      <button class="primary" id="newbtn">New sample</button>
+    </div>
+    <div id="imgwrap"><span class="hint">Press "New sample"</span></div>
+    <div class="chips" id="chips"></div>
+    <div class="toggle" id="toggle" style="display:none">
+      <button id="tOrig" class="on">Original</button><button id="tXray">Verifier X-ray</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>2 &middot; Your turn</h2>
+      <div class="q" id="question">&mdash;</div>
+      <div class="opts" id="opts"></div>
+      <div class="row"><input id="ans" placeholder="Type your answer" disabled><button id="reveal" disabled class="primary">Check &amp; reveal</button></div>
+      <div class="res" id="res">
+        <span class="badge" id="userBadge"></span> <span class="badge" id="agreeBadge"></span>
+        <div class="kv">
+          <b>Generator answer</b><span id="gAns"></span>
+          <b>Verifier answer</b><span id="vAns"></span>
+          <b>Verifier time</b><span id="vMs"></span>
+        </div>
+        <div class="hint">What the verifier measured from pixels:</div>
+        <pre id="measured"></pre>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>3 &middot; Break it (the verifier must not be fooled)</h2>
+      <div class="row">
+        <button class="warn" data-mode="blank">Blank image</button>
+        <button class="warn" data-mode="noise">Random noise</button>
+        <button class="warn" data-mode="erase">Erase the middle</button>
+      </div>
+      <div class="res" id="tam" style="display:block"><span class="hint">Tamper with the current image and watch the verifier react.</span></div>
+    </div>
+  </section>
+
+  <section class="card full">
+    <h2>4 &middot; Live proof on many samples</h2>
+    <div class="row"><button id="batch" class="primary">Generate &amp; verify 24 new samples now</button><span class="hint" id="batchNote">Each one is drawn, saved as PNG, and re-answered from pixels.</span></div>
+    <div id="batchOut"></div>
+  </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let cur=null, orig=null, xray=null;
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const rnd=()=>Math.floor(Math.random()*900000)+100;
+$('seed').value=rnd();
+
+function params(){return {family:cur.family,level:cur.level,seed:cur.seed,template:cur.template}}
+function setImg(src){$('imgwrap').innerHTML='<img alt="sample" src="'+src+'">'}
+function show(which){
+  $('tOrig').classList.toggle('on',which==='o');$('tXray').classList.toggle('on',which==='x');
+  if(which==='o')setImg(orig);else if(xray)setImg(xray);
+}
+$('tOrig').onclick=()=>show('o');
+$('tXray').onclick=()=>{ if(!xray){alert('Press "Check & reveal" first, then the X-ray is available.');return} show('x')};
+
+$('newbtn').onclick=async()=>{
+  $('newbtn').disabled=true;$('newbtn').textContent='Generating...';
+  const seed=$('seed').value?parseInt($('seed').value):rnd();
+  const d=await post('/api/sample',{family:$('family').value,level:$('level').value,seed});
+  $('newbtn').disabled=false;$('newbtn').textContent='New sample';
+  if(d.error){alert(d.error);return}
+  cur=d;orig=d.image;xray=null;setImg(orig);
+  $('question').textContent=d.question;
+  $('opts').textContent=d.options&&d.options.length?('Options: '+d.options.join(' / ')):(d.answer_type==='number'?'Answer with a number':'');
+  $('chips').innerHTML=['<span class="chip '+d.level[0]+'">'+d.level+'</span>','<span class="chip">'+d.family+'</span>','<span class="chip">reasoning depth '+d.depth+'</span>']
+     .concat(d.skills.map(s=>'<span class="chip">'+s.replace(/_/g,' ')+'</span>')).join('');
+  $('ans').value='';$('ans').disabled=false;$('reveal').disabled=false;$('res').style.display='none';
+  $('toggle').style.display='flex';show('o');
+  $('tam').innerHTML='<span class="hint">Tamper with the current image and watch the verifier react.</span>';
+  $('seed').value=rnd();
+};
+$('ans').addEventListener('keydown',e=>{if(e.key==='Enter')$('reveal').click()});
+
+$('reveal').onclick=async()=>{
+  const d=await post('/api/reveal',{...params(),user_answer:$('ans').value});
+  if(d.error){alert(d.error);return}
+  xray=d.overlay;
+  $('res').style.display='block';
+  const ub=$('userBadge');
+  if(d.user_correct===undefined){ub.style.display='none'}else{ub.style.display='inline-block';ub.className='badge '+(d.user_correct?'ok':'bad');ub.textContent=d.user_correct?'You are correct':'Not quite'}
+  const ab=$('agreeBadge');ab.className='badge '+(d.agree?'ok':'bad');ab.textContent=d.agree?'Verifier agrees with the generator':'DISAGREEMENT';
+  $('gAns').textContent=d.answer;$('vAns').textContent=d.verifier_answer;$('vMs').textContent=d.verify_ms+' ms';
+  $('measured').textContent=d.measured.join('\n');
+  show('x');
+};
+
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=async()=>{
+  if(!cur){alert('Make a sample first');return}
+  const d=await post('/api/tamper',{...params(),mode:b.dataset.mode});
+  if(d.error){alert(d.error);return}
+  setImg(d.image);
+  let h='';
+  if(d.status==='refused')h='<span class="badge ok">Verifier REFUSED</span> <span class="hint">'+d.message+'</span>';
+  else if(d.changed)h='<span class="badge info">Answer changed</span> <span class="hint">original '+d.original_answer+' &rarr; now '+d.verifier_answer+' (the answer depends on the pixels)</span>';
+  else h='<span class="badge info">Answer unchanged</span> <span class="hint">the erased area did not matter for this question</span>';
+  $('tam').innerHTML=h+'<div class="hint" style="margin-top:6px">Press "Original" to restore the image.</div>';
+});
+
+$('batch').onclick=async()=>{
+  $('batch').disabled=true;$('batchNote').textContent='Working... (about 10 to 20 seconds)';
+  const d=await post('/api/batch',{n:24,seed:rnd()});
+  $('batch').disabled=false;$('batchNote').textContent='Done in '+d.seconds+' s. Press again for a fresh batch.';
+  if(d.error){$('batchOut').textContent=d.error;return}
+  const pct=Math.round(100*d.passed/d.total);
+  let h='<div style="margin:10px 0 4px"><b>'+d.passed+' / '+d.total+'</b> verified from pixels ('+pct+'%)</div><div class="bar"><i style="width:'+pct+'%"></i></div><table><tr><th>Family</th><th>Samples</th><th>Verified</th></tr>';
+  for(const [f,s] of Object.entries(d.families))h+='<tr><td>'+f+'</td><td>'+s.n+'</td><td>'+s.ok+'</td></tr>';
+  $('batchOut').innerHTML=h+'</table>';
+};
+</script>
+</body>
+</html>

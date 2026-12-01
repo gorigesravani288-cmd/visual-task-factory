@@ -1,0 +1,259 @@
+
+== samples by family ==
+family  n   share
+------  --  -----
+bars    30  25%  
+lines   30  25%  
+pies    30  25%  
+shapes  30  25%  
+
+== samples by difficulty ==
+difficulty  n   share
+----------  --  -----
+easy        34  28%  
+hard        35  29%  
+medium      51  42%  
+
+== samples by reasoning_depth ==
+reasoning_depth  n   share
+---------------  --  -----
+1                52  43%  
+2                55  46%  
+3                13  11%  
+
+== visual skills covered ==
+skill                    n 
+-----------------------  --
+counting                 38
+extremum                 26
+value_reading            20
+trend_reading            18
+axis_calibration         17
+area_comparison          16
+arithmetic               14
+proportion_estimation    14
+attribute_binding        13
+visual_comparison        12
+ranking                  8 
+cross_series_comparison  8 
+pairwise_comparison      7 
+aggregation              6 
+spatial_reference_line   6 
+colour_recognition       4 
+shape_recognition        4 
+spatial_alignment        4 
+spatial_extremum         3 
+spatial_relation         3 
+thresholding             3 
+metric_distance          3 
+containment              3 
+
+== [prior] accuracy: family x difficulty ==
+family  easy     medium    hard    all     
+------  -------  --------  ------  --------
+bars    0% (1)   0% (2)    0% (3)  0% (6)  
+lines   33% (3)  0% (1)    0% (1)  20% (5) 
+pies    0% (1)   0% (4)    -       0% (5)  
+shapes  0% (2)   33% (3)   -       20% (5) 
+ALL     14% (7)  10% (10)  0% (4)  10% (21)
+
+== [prior] hardest templates first ==
+template              accuracy  depth  skills                             
+--------------------  --------  -----  -----------------------------------
+bar_max               0% (1)    1      extremum,visual_comparison         
+ln_peak               0% (1)    1      extremum,trend_reading             
+pie_largest           0% (1)    1      extremum,area_comparison           
+sh_count_color        0% (1)    1      counting,colour_recognition        
+bar_min               0% (1)    1      extremum,visual_comparison         
+ln_trough             0% (1)    1      extremum,trend_reading             
+pie_smallest          0% (1)    1      extremum,area_comparison           
+bar_rank              0% (1)    2      ranking,visual_comparison          
+ln_value              0% (1)    1      value_reading,axis_calibration     
+pie_rank              0% (1)    2      ranking,area_comparison            
+sh_count_color_shape  0% (1)    2      counting,attribute_binding         
+bar_compare           0% (1)    1      pairwise_comparison                
+ln_rise               0% (1)    2      value_reading,axis_calibration     
+pie_compare           0% (1)    1      pairwise_comparison,area_comparison
+sh_most_common_color  0% (1)    2      counting,aggregation               
+bar_value             0% (1)    1      value_reading,axis_calibration     
+pie_value             0% (1)    1      proportion_estimation              
+sh_extreme            0% (1)    2      spatial_extremum,attribute_binding 
+bar_diff              0% (1)    2      value_reading,axis_calibration     
+sh_count_shape        100% (1)  1      counting,shape_recognition         
+ln_count_up           100% (1)  2      trend_reading,counting             
+
+== [prior] accuracy by visual skill (weakest first) ==
+skill                  accuracy
+---------------------  --------
+extremum               0% (6)  
+visual_comparison      0% (3)  
+area_comparison        0% (4)  
+colour_recognition     0% (1)  
+ranking                0% (2)  
+value_reading          0% (4)  
+axis_calibration       0% (4)  
+attribute_binding      0% (2)  
+pairwise_comparison    0% (2)  
+arithmetic             0% (2)  
+aggregation            0% (1)  
+proportion_estimation  0% (1)  
+spatial_extremum       0% (1)  
+trend_reading          33% (3) 
+counting               40% (5) 
+shape_recognition      100% (1)
+
+== [prior] accuracy by reasoning depth ==
+depth  accuracy
+-----  --------
+1      8% (13) 
+2      12% (8) 
+
+== [prior] error types ==
+type                         count
+---------------------------  -----
+unparseable / not an option  10   
+off by more than one         5    
+off by one                   2    
+wrong but valid option       2    
+
+[prior] mean latency 0.00s per question, 0 errors
+
+== [random] accuracy: family x difficulty ==
+family  easy    medium    hard     all     
+------  ------  --------  -------  --------
+bars    0% (1)  50% (2)   33% (3)  33% (6) 
+lines   0% (3)  0% (1)    0% (1)   0% (5)  
+pies    0% (1)  0% (4)    -        0% (5)  
+shapes  0% (2)  0% (3)    -        0% (5)  
+ALL     0% (7)  10% (10)  25% (4)  10% (21)
+
+== [random] hardest templates first ==
+template              accuracy  depth  skills                             
+--------------------  --------  -----  -----------------------------------
+ln_peak               0% (1)    1      extremum,trend_reading             
+pie_largest           0% (1)    1      extremum,area_comparison           
+sh_count_color        0% (1)    1      counting,colour_recognition        
+bar_min               0% (1)    1      extremum,visual_comparison         
+ln_trough             0% (1)    1      extremum,trend_reading             
+pie_smallest          0% (1)    1      extremum,area_comparison           
+sh_count_shape        0% (1)    1      counting,shape_recognition         
+bar_rank              0% (1)    2      ranking,visual_comparison          
+ln_value              0% (1)    1      value_reading,axis_calibration     
+pie_rank              0% (1)    2      ranking,area_comparison            
+sh_count_color_shape  0% (1)    2      counting,attribute_binding         
+ln_rise               0% (1)    2      value_reading,axis_calibration     
+pie_compare           0% (1)    1      pairwise_comparison,area_comparison
+sh_most_common_color  0% (1)    2      counting,aggregation               
+bar_value             0% (1)    1      value_reading,axis_calibration     
+ln_count_up           0% (1)    2      trend_reading,counting             
+pie_value             0% (1)    1      proportion_estimation              
+sh_extreme            0% (1)    2      spatial_extremum,attribute_binding 
+bar_diff              0% (1)    2      value_reading,axis_calibration     
+bar_max               100% (1)  1      extremum,visual_comparison         
+bar_compare           100% (1)  1      pairwise_comparison                
+
+== [random] accuracy by visual skill (weakest first) ==
+skill                  accuracy
+---------------------  --------
+trend_reading          0% (3)  
+area_comparison        0% (4)  
+counting               0% (5)  
+colour_recognition     0% (1)  
+shape_recognition      0% (1)  
+ranking                0% (2)  
+value_reading          0% (4)  
+axis_calibration       0% (4)  
+attribute_binding      0% (2)  
+arithmetic             0% (2)  
+aggregation            0% (1)  
+proportion_estimation  0% (1)  
+spatial_extremum       0% (1)  
+extremum               17% (6) 
+visual_comparison      33% (3) 
+pairwise_comparison    50% (2) 
+
+== [random] accuracy by reasoning depth ==
+depth  accuracy
+-----  --------
+1      15% (13)
+2      0% (8)  
+
+== [random] error types ==
+type                    count
+----------------------  -----
+wrong but valid option  10   
+off by more than one    6    
+off by one              3    
+
+[random] mean latency 0.00s per question, 0 errors
+
+== [ollama:gemma3:4b] accuracy: family x difficulty ==
+family  easy      medium    hard      all     
+------  --------  --------  --------  --------
+bars    100% (1)  0% (2)    0% (3)    17% (6) 
+lines   67% (3)   0% (1)    100% (1)  60% (5) 
+pies    100% (1)  0% (4)    -         20% (5) 
+shapes  0% (2)    100% (3)  -         60% (5) 
+ALL     57% (7)   30% (10)  25% (4)   38% (21)
+
+== [ollama:gemma3:4b] hardest templates first ==
+template              accuracy  depth  skills                             
+--------------------  --------  -----  -----------------------------------
+bar_max               0% (1)    1      extremum,visual_comparison         
+pie_largest           0% (1)    1      extremum,area_comparison           
+sh_count_color        0% (1)    1      counting,colour_recognition        
+bar_min               0% (1)    1      extremum,visual_comparison         
+pie_smallest          0% (1)    1      extremum,area_comparison           
+bar_rank              0% (1)    2      ranking,visual_comparison          
+ln_value              0% (1)    1      value_reading,axis_calibration     
+pie_rank              0% (1)    2      ranking,area_comparison            
+sh_count_color_shape  0% (1)    2      counting,attribute_binding         
+bar_compare           0% (1)    1      pairwise_comparison                
+pie_compare           0% (1)    1      pairwise_comparison,area_comparison
+ln_count_up           0% (1)    2      trend_reading,counting             
+bar_diff              0% (1)    2      value_reading,axis_calibration     
+ln_peak               100% (1)  1      extremum,trend_reading             
+ln_trough             100% (1)  1      extremum,trend_reading             
+sh_count_shape        100% (1)  1      counting,shape_recognition         
+ln_rise               100% (1)  2      value_reading,axis_calibration     
+sh_most_common_color  100% (1)  2      counting,aggregation               
+bar_value             100% (1)  1      value_reading,axis_calibration     
+pie_value             100% (1)  1      proportion_estimation              
+sh_extreme            100% (1)  2      spatial_extremum,attribute_binding 
+
+== [ollama:gemma3:4b] accuracy by visual skill (weakest first) ==
+skill                  accuracy
+---------------------  --------
+visual_comparison      0% (3)  
+area_comparison        0% (4)  
+colour_recognition     0% (1)  
+ranking                0% (2)  
+pairwise_comparison    0% (2)  
+extremum               33% (6) 
+counting               40% (5) 
+value_reading          50% (4) 
+axis_calibration       50% (4) 
+attribute_binding      50% (2) 
+arithmetic             50% (2) 
+trend_reading          67% (3) 
+shape_recognition      100% (1)
+aggregation            100% (1)
+proportion_estimation  100% (1)
+spatial_extremum       100% (1)
+
+== [ollama:gemma3:4b] accuracy by reasoning depth ==
+depth  accuracy
+-----  --------
+1      38% (13)
+2      38% (8) 
+
+== [ollama:gemma3:4b] error types ==
+type                         count
+---------------------------  -----
+wrong but valid option       6    
+no number in reply           3    
+unparseable / not an option  2    
+off by more than one         2    
+
+[ollama:gemma3:4b] mean latency 121.06s per question, 0 errors
+findings saved: out\FINDINGS.md
